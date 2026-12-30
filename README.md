@@ -16,6 +16,15 @@ version, and sends nothing about you. You can switch that off on its SETTINGS pa
 3. In FL Studio: *Options > Manage plugins > Find installed plugins*. Silica is then under *Installed > Generators > VST3*.
    Other programs find it the next time they look for VST3 plugins.
 
+## A key for your computer
+
+You can install Silica without asking anybody, but it plays only with a key that is made for your computer.
+
+1. The first time, Silica shows a code. Click **COPY** and send the code to the person who told you about Silica.
+2. Copy the key that you get back, all of it, and click **PASTE THE KEY**.
+
+You need it once: updates keep it. On another computer the key does not work.
+
 ## Update or remove
 
 When there is a newer version, a key **UPDATE** appears at the top of Silica's window. It installs only files that carry the
