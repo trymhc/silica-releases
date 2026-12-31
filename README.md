@@ -3,6 +3,8 @@
 Silica is a synthesizer plugin (VST3) for Windows 10 and 11, 64-bit: instruments built from blocks, circuits, physical
 models and recordings.
 
+**The easy way: [the download page](https://trymhc.github.io/silica-releases/)**, with a button and the steps in pictures.
+
 This page holds its installers. The plugin itself reads one small file here, once a day, to see whether there is a newer
 version, and sends nothing about you. You can switch that off on its SETTINGS page.
 

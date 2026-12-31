@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Silica for Windows</title>
+<meta name="description" content="Download Silica, a synthesizer plugin (VST3) for Windows, and install it step by step.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='-22%20-22%20127%20144'%3E%3Crect%20x='-22'%20y='-22'%20width='127'%20height='144'%20rx='18'%20fill='%23b03a6c'/%3E%3Cpath%20fill='%23fff'%20fill-rule='evenodd'%20d='M82%200L66%2016H22L16%2022V34L24%2042H65L83%2060V81L64%20100H0L16%2084H57L66%2075V66L58%2058H17L0%2041V18L18%200Z'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://trymhc.github.io/silica-releases/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Silica, a synthesizer for Windows">
+<meta property="og:description" content="Download it and install it step by step.">
+<meta property="og:url" content="https://trymhc.github.io/silica-releases/">
+<meta property="og:image" content="https://trymhc.github.io/silica-releases/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Mart;src:url(MartianMono-Text.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:Mart;src:url(MartianMono-Title.ttf);font-weight:700;font-display:swap}
+:root{--bg:#f6dbe4;--pale:#fdf1f4;--ink:#3b1a2c;--soft:#6d4458;--pink:#b03a6c;--mid:#eab7c9;--plum:#43203a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;color-scheme:light;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3,nav,.get,.key,.win b,.code{font-family:Mart,ui-monospace,Consolas,monospace}
+h1{font-size:clamp(31px,3.7vw,50px);line-height:1.1;margin:0 0 20px;text-wrap:balance}
+h2{font-size:clamp(25px,2.8vw,36px);line-height:1.15;margin:0 0 12px;text-wrap:balance}
+h3{font-size:17px;line-height:1.35;margin:0 0 6px}
+p{margin:0 0 12px;max-width:62ch}
+a{color:var(--pink)}
+img{display:block;max-width:100%;height:auto}
+.band{padding:clamp(40px,5vw,76px) max(5vw,18px)}
+.in{max-width:1240px;margin:auto}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 26px;padding:18px max(5vw,18px);font-size:14px}
+nav svg{height:25px;width:auto;display:block;margin-right:auto}
+nav a{color:var(--ink);text-decoration:none;padding:11px 0}
+nav a:hover{color:var(--pink);text-decoration:underline;text-underline-offset:5px}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(26px,4vw,60px);align-items:center;padding:clamp(20px,3vw,44px) 0 clamp(44px,6vw,86px) max(5vw,18px);overflow:hidden;background:linear-gradient(#f6dbe4,#eebccd)}
+.shot{width:112%;max-width:none;border-radius:7px 0 0 7px;box-shadow:0 26px 50px -18px #6b20458c}
+.lead{font-size:18px}
+.get{display:inline-flex;flex-direction:column;gap:3px;background:var(--pink);color:#fff;text-decoration:none;padding:17px 26px 16px;border-radius:5px;font-weight:700;font-size:18px;margin:10px 0 12px;box-shadow:0 5px 0 #7d2049}
+.get small{font-weight:400;font-size:13px}
+.get:hover{background:#9c2f5d}.get:active{transform:translateY(4px);box-shadow:0 1px 0 #7d2049}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.need{color:var(--soft);font-size:15px}
+ol{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(26px,3.4vw,46px)}
+.pic{background:var(--mid);border-radius:7px;height:236px;display:grid;place-items:center;margin-bottom:16px;padding:16px;overflow:hidden}
+.pale{background:var(--pale)}
+.win{width:min(100%,370px);background:#fff;border-radius:7px;box-shadow:0 14px 26px -10px #6b204573;font-size:13.5px;line-height:1.45;overflow:hidden}
+.win>div{padding:14px 16px}
+.win.blue{background:#1a5fae;color:#fff}
+.win.blue b{font-size:15px;display:block;margin-bottom:7px}
+.win u{text-underline-offset:3px}
+.bar{background:#efe3e8;padding:7px 12px!important;font-size:13px;color:var(--soft)}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.btn{border:1px solid #b9a3ae;border-radius:4px;padding:5px 15px;background:#f7f1f4;color:var(--ink)}
+.blue .btn{background:#1a5fae;color:#fff;border-color:#fff}
+.hit{outline:3px solid #ff9ec4;outline-offset:3px;border-radius:3px}
+.menu span{display:block;margin-bottom:3px;padding:4px 10px;border-radius:3px}.menu .on{background:var(--pink);color:#fff}
+.plum{background:var(--plum);color:#fbe6ee}
+.plum .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,70px);align-items:center}
+.plum p{color:#efcbd9}
+.code{background:#fdf1f4;color:var(--ink);border-radius:7px;padding:22px;font-size:14px;box-shadow:0 20px 40px -18px #000}
+.code i{font-style:normal;display:block;letter-spacing:.12em;font-size:clamp(16px,1.9vw,22px);background:#eab7c9;padding:12px 14px;border-radius:4px;margin:10px 0 14px;white-space:nowrap;overflow:hidden}
+.key{display:inline-block;border:1px solid #a7748c;border-bottom-width:3px;border-radius:4px;padding:8px 13px;font-size:13px;margin:0 6px 6px 0}
+.key.on{background:var(--pink);color:#fff;border-color:#7d2049}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(26px,3vw,40px);margin-top:30px}
+.gal img{border-radius:6px;box-shadow:0 18px 34px -18px #6b204599;margin-bottom:14px}
+.gal p{color:var(--soft)}
+details{border-top:1px solid #dba6ba;padding:2px 0}details:last-of-type{border-bottom:1px solid #dba6ba}
+summary{cursor:pointer;font-weight:600;font-size:17px;padding:13px 0}
+summary:hover{color:var(--pink)}
+.ask{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(20px,4vw,60px)}
+footer{padding:26px max(5vw,18px) 40px;font-size:14px;color:var(--soft)}
+footer .in{display:flex;flex-wrap:wrap;gap:6px 26px}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr);padding-right:0}.hero>div{padding-right:max(5vw,18px)}.shot{width:135%}.plum .in,.ask{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){ol,.gal{grid-template-columns:minmax(0,1fr)}nav{gap:0 20px}nav svg{margin-right:0}nav::before{content:"";order:1;flex:0 0 100%;height:0}nav a{order:2;padding:9px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav aria-label="Page"><svg xmlns="http://www.w3.org/2000/svg" width="601.004184" height="126.527197" viewBox="-0.4 -0.4 478.8 100.8" role="img" aria-label="Silica"> <path fill="currentColor" fill-rule="evenodd" d="M82 0L66 16H22L16 22V34L24 42H65L83 60V81L64 100H0L16 84H57L66 75V66L58 58H17L0 41V18L18 0Z"/> <g transform="translate(104 0) scale(1)"> <path fill="currentColor" fill-rule="evenodd" d="M0 22L17 5V78L0 95ZM0 0H12L0 12ZM5 100L17 88V100Z"/> </g> <g transform="translate(149 0) scale(1)"> <path fill="currentColor" fill-rule="evenodd" d="M0 0H17V84H74L58 100H0Z"/> </g> <g transform="translate(239 0) scale(1)"> <path fill="currentColor" fill-rule="evenodd" d="M0 22L17 5V78L0 95ZM0 0H12L0 12ZM5 100L17 88V100Z"/> </g> <g transform="translate(282 0) scale(1)"> <path fill="currentColor" fill-rule="evenodd" d="M88 0L72 16H32L17 31V69L32 84H72L88 100H25L0 75V25L25 0Z"/> </g> <g transform="translate(376 0) scale(1)"> <path fill="currentColor" fill-rule="evenodd" d="M0 100L45 0H57L102 100H83L51 26L33 68H60L67 84H26L19 100Z"/> </g> </svg><a href="#install">Install</a><a href="#key">Your key</a><a href="#help">Help</a></nav>
+
+<header class="hero">
+  <div>
+    <h1>A synthesizer that is built like the real thing</h1>
+    <p class="lead">Silica makes sounds from circuits, physical models and recordings. It is a plugin for FL Studio and other music programs on Windows.</p>
+    <a class="get" id="get" href="https://github.com/trymhc/silica-releases/releases/download/v0.3.1/Silica-Installer-0.3.1.exe">Download for Windows<small id="what">Version 0.3.1, 17 MB</small></a>
+    <p class="need">Windows 10 or 11, 64-bit. This is a test version, and it plays with a <a href="#key">key for your computer</a>.</p>
+  </div>
+  <img class="shot" src="ethereal.webp" width="1200" height="760" alt="Silica's window: an oscillator, a filter, an envelope and knobs on a pink background with flowers">
+</header>
+
+<section class="band pale" id="install"><div class="in">
+  <h2>Install it in four steps</h2>
+  <p>Close your music program first.</p>
+  <ol>
+    <li><div class="pic"><div class="win"><div class="bar">Downloads</div><div class="row"><span style="flex:1 1 170px" id="file">Silica-Installer-0.3.1.exe</span><span class="btn hit">Open</span></div></div></div>
+      <h3>Open the file you downloaded</h3><p>It is in your Downloads folder. If the browser says that the file is not often downloaded, choose <b>Keep</b>.</p></li>
+    <li><div class="pic"><div class="win blue"><div><b>Windows protected your PC</b>Microsoft Defender SmartScreen prevented an unrecognized app from starting.<br><u class="hit" style="display:inline-block;margin-top:9px;padding:0 4px">More info</u></div><div class="row" style="justify-content:flex-end"><span class="btn hit">Run anyway</span><span class="btn">Don't run</span></div></div></div>
+      <h3>Click More info, then Run anyway</h3><p>Windows shows this blue window for programs without a commercial certificate, and Silica has none yet. After that, click <b>Yes</b> when Windows asks for permission.</p></li>
+    <li><div class="pic"><div class="win"><div class="bar">FL Studio</div><div class="menu"><span class="on">Options</span><span class="on" style="margin-left:16px">Manage plugins</span><span style="margin-left:32px"><span class="btn hit" style="display:inline-block;padding:5px 15px">Find installed plugins</span></span></div></div></div>
+      <h3>Let FL Studio look for it</h3><p>Open <b>Options</b>, then <b>Manage plugins</b>, and click <b>Find installed plugins</b>. Other music programs look for new VST3 plugins by themselves or in their settings.</p></li>
+    <li><div class="pic"><div class="win"><div class="bar">Installed</div><div class="menu"><span>Generators</span><span style="margin-left:16px">VST3</span><span class="on" style="margin-left:32px">Silica</span></div></div></div>
+      <h3>Open Silica</h3><p>In FL Studio it is under <b>Installed</b>, <b>Generators</b>, <b>VST3</b>. The first time, it asks for your key.</p></li>
+  </ol>
+</div></section>
+
+<section class="band plum" id="key"><div class="in">
+  <div>
+    <h2>Your key</h2>
+    <p>Anybody can install Silica, but it plays only with a key that is made for your computer.</p>
+    <p>Silica shows a code the first time. Click <b>Copy</b> and send the code to the person who told you about Silica. They send you a key back: copy all of it and click <b>Paste the key</b>.</p>
+    <p>You do this once. Updates keep the key. On another computer you need a new one.</p>
+  </div>
+  <div class="code" aria-label="A drawing of the window that asks for the key">This copy needs a key. Send this code to the person who gave you Silica:<i>XXXX-XXXX-XXXX</i><span class="key">COPY</span><span class="key on">PASTE THE KEY</span></div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>What you get</h2>
+  <div class="gal">
+    <div><img src="emulated.webp" width="1200" height="760" loading="lazy" alt="The list of emulated instruments beside a pixel picture of a drum kit"><h3>Emulated instruments</h3><p>Pianos, guitars, strings, bells and drums, modelled after the real ones.</p></div>
+    <div><img src="emulator_handheld.webp" width="1200" height="760" loading="lazy" alt="An instrument shown as a see-through handheld game console"><h3>A few knobs for each of them</h3><p>Every emulated instrument opens as a small machine with the settings that matter.</p></div>
+    <div><img src="fx.webp" width="1200" height="760" loading="lazy" alt="The effects page with a row of effects"><h3>Effects, and boxes of your own</h3><p>Stack effects in a row, or build your own effect box from parts.</p></div>
+    <div><img src="customize.webp" width="1200" height="760" loading="lazy" alt="The customizer: two oscillators coloured blue, with sliders for the colour"><h3>Your own look</h3><p>Click any part of Silica and give it a colour, a texture or a picture of yours.</p></div>
+  </div>
+</div></section>
+
+<section class="band pale" id="help"><div class="in ask">
+  <h2>If something does not work</h2>
+  <div>
+    <details open><summary>FL Studio does not list Silica</summary><p>Click <b>Find installed plugins</b> again, and wait until it is done. Silica is a VST3 plugin, so look under VST3. It needs the 64-bit FL Studio.</p></details>
+    <details><summary>It makes no sound and shows a code</summary><p>It waits for <a href="#key">your key</a>.</p></details>
+    <details><summary>The key does not fit</summary><p>Copy all of the key, from the first sign to the last. A key fits only the computer whose code you sent.</p></details>
+    <details><summary>How do I update?</summary><p>When there is a newer version, a key <b>UPDATE</b> appears at the top of Silica's window. You can also download it here and install it over the old one. Your presets stay.</p></details>
+    <details><summary>How do I remove it?</summary><p>Run the installer again and choose <b>No</b>. Your presets and settings stay in the folder <code>%APPDATA%\Silica</code>, which you can delete yourself.</p></details>
+    <details><summary>Is there one for Mac?</summary><p>No, only for Windows.</p></details>
+  </div>
+</div></section>
+
+<footer><div class="in"><span>Silica is a test version.</span><a href="https://github.com/trymhc/silica-releases/releases">All versions and what changed</a></div></footer>
+
+<script>{
+  // The newest version: its installer on the button. Without an answer the button keeps the link it has.
+  fetch('https://api.github.com/repos/trymhc/silica-releases/releases/latest').then(r => r.ok ? r.json() : null).then(r => {
+    const a = r && r.assets.find(a => /^Silica-Installer-[\d.]+\.exe$/.test(a.name));
+    if (!a) return;
+    document.getElementById('get').href = 'https://github.com/trymhc/silica-releases/releases/download/' + encodeURIComponent(r.tag_name) + '/' + a.name;
+    document.getElementById('what').textContent = 'Version ' + r.tag_name.replace(/^v/, '') + ', ' + Math.round(a.size / 1048576) + ' MB';
+    document.getElementById('file').textContent = a.name;
+  }).catch(() => {});
+}</script>
+</body>
+</html>
