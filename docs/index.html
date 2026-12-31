@@ -69,6 +69,11 @@ details{border-top:1px solid #dba6ba;padding:2px 0}details:last-of-type{border-b
 summary{cursor:pointer;font-weight:600;font-size:17px;padding:13px 0}
 summary:hover{color:var(--pink)}
 .ask{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(20px,4vw,60px)}
+.addr{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:0 0 6px}
+.addr b{font:700 clamp(17px,2vw,24px)/1.3 Mart,ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.copy{font:400 14px/1 Mart,ui-monospace,Consolas,monospace;color:var(--ink);background:none;border:1px solid var(--pink);border-bottom-width:3px;border-radius:4px;padding:11px 14px;cursor:pointer}
+.copy:hover{background:var(--pale)}
+.tell{margin:0;padding-left:1.2em}.tell li{margin-bottom:5px}
 footer{padding:26px max(5vw,18px) 40px;font-size:14px;color:var(--soft)}
 footer .in{display:flex;flex-wrap:wrap;gap:6px 26px}
 @media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr);padding-right:0}.hero>div{padding-right:max(5vw,18px)}.shot{width:135%}.plum .in,.ask{grid-template-columns:minmax(0,1fr)}}
@@ -77,7 +82,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:6px 26px}
 </style>
 </head>
 <body>
-<nav aria-label="Page"><svg xmlns="http://www.w3.org/2000/svg" width="601.004184" height="126.527197" viewBox="-0.4 -0.4 478.8 100.8" role="img" aria-label="Silica"> <path fill="currentColor" fill-rule="evenodd" d="M82 0L66 16H22L16 22V34L24 42H65L83 60V81L64 100H0L16 84H57L66 75V66L58 58H17L0 41V18L18 0Z"/> <g transform="translate(104 0) scale(1)"> <path fill="currentColor" fill-rule="evenodd" d="M0 22L17 5V78L0 95ZM0 0H12L0 12ZM5 100L17 88V100Z"/> </g> <g transform="translate(149 0) scale(1)"> <path fill="currentColor" fill-rule="evenodd" d="M0 0H17V84H74L58 100H0Z"/> </g> <g transform="translate(239 0) scale(1)"> <path fill="currentColor" fill-rule="evenodd" d="M0 22L17 5V78L0 95ZM0 0H12L0 12ZM5 100L17 88V100Z"/> </g> <g transform="translate(282 0) scale(1)"> <path fill="currentColor" fill-rule="evenodd" d="M88 0L72 16H32L17 31V69L32 84H72L88 100H25L0 75V25L25 0Z"/> </g> <g transform="translate(376 0) scale(1)"> <path fill="currentColor" fill-rule="evenodd" d="M0 100L45 0H57L102 100H83L51 26L33 68H60L67 84H26L19 100Z"/> </g> </svg><a href="#install">Install</a><a href="#key">Your key</a><a href="#help">Help</a></nav>
+<nav aria-label="Page"><svg xmlns="http://www.w3.org/2000/svg" width="601.004184" height="126.527197" viewBox="-0.4 -0.4 478.8 100.8" role="img" aria-label="Silica"> <path fill="currentColor" fill-rule="evenodd" d="M82 0L66 16H22L16 22V34L24 42H65L83 60V81L64 100H0L16 84H57L66 75V66L58 58H17L0 41V18L18 0Z"/> <g transform="translate(104 0) scale(1)"> <path fill="currentColor" fill-rule="evenodd" d="M0 22L17 5V78L0 95ZM0 0H12L0 12ZM5 100L17 88V100Z"/> </g> <g transform="translate(149 0) scale(1)"> <path fill="currentColor" fill-rule="evenodd" d="M0 0H17V84H74L58 100H0Z"/> </g> <g transform="translate(239 0) scale(1)"> <path fill="currentColor" fill-rule="evenodd" d="M0 22L17 5V78L0 95ZM0 0H12L0 12ZM5 100L17 88V100Z"/> </g> <g transform="translate(282 0) scale(1)"> <path fill="currentColor" fill-rule="evenodd" d="M88 0L72 16H32L17 31V69L32 84H72L88 100H25L0 75V25L25 0Z"/> </g> <g transform="translate(376 0) scale(1)"> <path fill="currentColor" fill-rule="evenodd" d="M0 100L45 0H57L102 100H83L51 26L33 68H60L67 84H26L19 100Z"/> </g> </svg><a href="#install">Install</a><a href="#key">Your key</a><a href="#help">Help</a><a href="#contact">Contact</a></nav>
 
 <header class="hero">
   <div>
@@ -136,6 +141,20 @@ footer .in{display:flex;flex-wrap:wrap;gap:6px 26px}
   </div>
 </div></section>
 
+<section class="band" id="contact"><div class="in ask">
+  <div><h2>Contact us</h2><p>Found a bug, or an idea for Silica? Send us a mail.</p></div>
+  <div>
+    <div class="addr"><b id="addr">prodcoldie&#64;gmail&#46;com</b><button class="copy" id="copy" type="button">Copy</button></div>
+    <a class="get" id="mail" href="#contact">Write a mail</a>
+    <p>This helps us to find a bug:</p>
+    <ul class="tell">
+      <li>What you did, and what happened then.</li>
+      <li>Your version of Silica (it is on the SETTINGS page) and your music program.</li>
+      <li>A picture of Silica's window, or the preset you played.</li>
+    </ul>
+  </div>
+</div></section>
+
 <footer><div class="in"><span>Silica is a test version.</span><a href="https://github.com/trymhc/silica-releases/releases">All versions and what changed</a></div></footer>
 
 <script>{
@@ -147,6 +166,13 @@ footer .in{display:flex;flex-wrap:wrap;gap:6px 26px}
     document.getElementById('what').textContent = 'Version ' + r.tag_name.replace(/^v/, '') + ', ' + Math.round(a.size / 1048576) + ' MB';
     document.getElementById('file').textContent = a.name;
   }).catch(() => {});
+
+  // Contact: the mail starts with what we need to know. Silica opens this page with its version (?v=0.3.2).
+  const to = document.getElementById('addr').textContent, copy = document.getElementById('copy');
+  const v = (new URLSearchParams(location.search).get('v') || '').replace(/[^\d.]/g, '').slice(0, 12);
+  document.getElementById('mail').href = 'mailto:' + to + '?subject=' + encodeURIComponent('Silica' + (v ? ' ' + v : '')) + '&body=' + encodeURIComponent(
+    'What I did, and what happened:\r\n\r\n\r\nMusic program:\r\nVersion of Silica: ' + v + '\r\n');
+  copy.onclick = () => navigator.clipboard.writeText(to).then(() => copy.textContent = 'Copied', () => getSelection().selectAllChildren(document.getElementById('addr')));
 }</script>
 </body>
 </html>

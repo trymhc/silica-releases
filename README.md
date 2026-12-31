@@ -34,5 +34,9 @@ signature of the people who make Silica.
 
 To remove Silica, run the installer again and choose *No*. Your own presets and settings stay in `%APPDATA%\Silica`.
 
+## Contact
+
+Found a bug, or an idea? [Write to us](https://trymhc.github.io/silica-releases/#contact).
+
 This is a test version. The licences of what is in it, and the credits, are in the plugin's folder under
 `Contents\Resources`.
