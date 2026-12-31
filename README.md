@@ -22,7 +22,7 @@ version, and sends nothing about you. You can switch that off on its SETTINGS pa
 
 You can install Silica without asking anybody, but it plays only with a key that is made for your computer.
 
-1. The first time, Silica shows a code. Click **COPY** and send the code to the person who told you about Silica.
+1. The first time, Silica shows a code. Click **COPY** and send the code to a developer behind Silica.
 2. Copy the key that you get back, all of it, and click **PASTE THE KEY**.
 
 You need it once: updates keep it. On another computer the key does not work.
